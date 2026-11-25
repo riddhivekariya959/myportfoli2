@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .radius{
+            color: brown;
+        }
+
+        .area{color: rgb(68, 68, 68);}
+
+          body{
+            border:2px solid black;
+            width: 200px;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            align-items: center;
+       
+        }
+    </style>
+</head>
+<body>
+<h2>Area of Circle</h2>
+    <p id="circle">    </p>
+   
+
+   
+
+    <script>
+         const p1= 3.14;
+        let r1=15;
+       
+        let area = p1*r1*r1;
+
+           document.getElementById("circle").innerHTML =
+            `<h3 class="radius">pi = ${r1}</h3>
+           
+             <h3 class="area">Area of Circle = ${area}</h3>`;
+    </script>
+
+        
+        
+   </script> 
+</body>
+</html>

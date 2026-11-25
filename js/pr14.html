@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Discount Calculator</title>
+</head>
+<body>
+
+    <h2>Discount Calculator</h2>
+    <div id="result"></div>
+
+    <script>
+        let price = 2000;
+        let discount = 10;
+
+        let discountAmount = (price * discount) / 100;
+        let finalPrice = price - discountAmount;
+
+        document.getElementById("result").innerHTML =
+            "Original Price: ₹" + price + "<br>" +
+            "Discount: " + discount + "%<br>" +
+            "Discount Amount: ₹" + discountAmount + "<br>" +
+            "<h3>Final Price: ₹" + finalPrice + "</h3>";
+    </script>
+
+</body>
+</html>

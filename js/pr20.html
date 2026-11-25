@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PR20 - Reverse a Number</title>
+
+    <style>
+        .number {
+            color: blue;
+        }
+
+        .result {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Reverse a Number</h2>
+
+    <div id="reverse"></div>
+
+    <script>
+        let num = Number(prompt("Enter a number:"));
+
+        let original = num;
+        let reverse = 0;
+
+        while (num > 0) {
+            let digit = num % 10;
+
+            reverse = reverse * 10 + digit;
+
+            num = Math.floor(num / 10);
+        }
+
+        document.getElementById("reverse").innerHTML =
+            `<h3 class="number">Original Number = ${original}</h3>
+             <h3 class="result">Reversed Number = ${reverse}</h3>`;
+    </script>
+
+</body>
+</html>

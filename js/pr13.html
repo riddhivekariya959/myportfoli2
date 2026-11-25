@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+     <style>
+        .basic {
+            color: blue;
+        }
+
+        .hra {
+            color: green;
+        }
+
+        .da {
+            color: orange;
+        }
+
+        .gross {
+            color: red;
+        }
+    </style>
+    
+</head>
+<body>
+
+    <h2>Employee Gross Salary</h2>
+   <div id="salary"></div>
+
+    <script>
+        let basic = 20000;
+        let hra = 5000;
+        let da = 3000;
+
+        let gross = basic + hra + da;
+
+        document.getElementById("salary").innerHTML =
+            `<h3 class="basic">Basic Salary = ₹${basic}</h3>
+             <h3 class="hra">HRA = ₹${hra}</h3>
+             <h3 class="da">DA = ₹${da}</h3>
+             <h3 class="gross">Gross Salary = ₹${gross}</h3>`;
+    </script>
+
+</body>
+</html>

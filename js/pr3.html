@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .no1 {
+            color: blue;
+        }
+
+        .no2 {
+            color: green;
+        }
+
+        .result {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Swap Two Numbers Without Third Variable</h2>
+    <hr>
+
+    <div id="swap"></div>
+
+    <script>
+        let a = 60;
+        let b =20;
+
+        // Before swapping
+        document.getElementById("swap").innerHTML =
+            `<h3 class="no1">Before Swapping: A = ${a}</h3>
+             <h3 class="no2">Before Swapping: B = ${b}</h3> <hr>`;
+
+
+        // Swapping logic
+        a = a + b;
+        b = a - b;
+        a = a - b;
+
+        // After swapping
+        document.getElementById("swap").innerHTML +=
+            `<h3 class="result">After Swapping: A = ${a}</h3>
+             <h3 class="result">After Swapping: B = ${b}</h3> <hr>`;
+
+    </script>
+
+</body>
+</html>

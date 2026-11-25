@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PR15 - Percentage Calculator</title>
+
+    <style>
+        .obtained {
+            color: blue;
+        }
+
+        .total {
+            color: green;
+        }
+
+        .result {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Percentage Calculator</h2>
+
+    <div id="percentage"></div>
+
+    <script>
+        let obtainedMarks =300;
+        let totalMarks = 500;
+
+        let percentage = (obtainedMarks / totalMarks) * 100;
+
+        document.getElementById("percentage").innerHTML =
+            `<h3 class="obtained">Obtained Marks = ${obtainedMarks}</h3>
+             <h3 class="total">Total Marks = ${totalMarks}</h3>
+             <h3 class="result">Percentage = ${percentage}%</h3>`;
+    </script>
+
+</body>
+</html>

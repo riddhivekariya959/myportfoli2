@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+       <style>
+        .marks {
+            color: blue;
+        }
+
+        .grade {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+   <h2>Student Grade Calculator</h2>
+    <p id="grade1">    </p>
+   
+
+   
+
+    <script>
+   let mark=90;
+     let result;
+
+                if(mark>=90){
+                      result = "A+ Grade";
+                }
+
+
+                  else if(mark>=80){
+                         result = "A Grade";
+                }
+
+
+                  else  if(mark>=70){
+                   result = "B Grade";
+                }
+
+
+                  else  if(mark>=60){
+                       result = "C Grade";
+                }
+
+
+                  else  if(mark>=40){
+                       result = "D Grade";
+                }
+
+
+                   else if(mark>=35){
+                        result = "e Grade";
+                }
+
+
+                else if(mark<=35){
+                   result = "Fail";
+                }
+
+              else{
+                 result = "Invalid Marks";
+              }
+
+      document.getElementById("grade1").innerHTML =
+            `<h3 class="marks">Obtained Marks = ${mark}</h3>
+             <h3 class="grade">Result = ${result}</h3>`;
+
+
+   </script> 
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        body{
+            border:2px solid black;
+            width: 200px;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            align-items: center;
+       
+        }
+
+
+        .result2{
+            color: rgb(126, 99, 139);
+        }
+
+        .result{
+            color: rgb(0, 0, 0);
+        }
+    </style>
+</head>
+<body>
+
+    <p id="area">    </p>
+   
+
+   
+
+    <script>
+         let length=100;
+        let width=200;
+    
+        let area = length*width;
+       
+        document.getElementById("area").innerHTML +=
+            `<h3 class="result">length:= ${length}</h3>
+             <h3 class="result">width: = ${width}</h3> <hr>`+  `<h3 class="result2">area: = ${area}</h3> <hr>`;
+
+       
+
+        
+        
+   </script> 
+</body>
+</html>

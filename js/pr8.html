@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+     .no1 {
+            color: blue;
+        }
+
+        .no2 {
+            color: green;
+        }
+
+        .no3 {
+            color: orange;
+        }
+
+        .result {
+            color: red;
+        }</style>
+</head>
+<body>
+
+    <p id="largest">    </p>
+   
+
+   
+
+    <script>
+    //pr8
+       
+               let b1=3;
+               let b2=10;
+               let b3=20;
+
+                     let largest;
+      
+                if(b1>b2 && b1>b3){
+                      largest = b1;
+                    }
+    
+                  else if(b2>b1 && b2>b3){
+                     largest = b2;
+                }    
+
+                else{
+
+                    largest = b3;
+                }
+
+                 document.getElementById("largest").innerHTML =
+            `<h3 class="no1">First Number = ${b1}</h3>
+             <h3 class="no2">Second Number = ${b2}</h3>
+             <h3 class="no3">Third Number = ${b3}</h3>
+             <h3 class="result">Largest Number = ${largest}</h3>`;
+
+
+   </script> 
+</body>
+</html>

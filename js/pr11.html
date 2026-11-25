@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+   
+</head>
+<body>
+
+    <h2>Simple Interest Calculator</h2>
+
+    <div id="result"></div>
+
+    <script>
+        let principal = 10000;
+        let rate = 5;
+        let time = 2;
+
+        let SI = (principal * rate * time) / 100;
+
+        document.getElementById("result").innerHTML =
+            "Principal Amount: " + principal + "<br>" +
+            "Rate of Interest: " + rate + "%<br>" +
+            "Time: " + time + " Years<br>" +
+            "<h3>Simple Interest = " + SI + "</h3>";
+    </script>
+
+</body>
+</html>

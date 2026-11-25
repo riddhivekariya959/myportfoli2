@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+          <style>
+        .no1 {
+            color: blue;
+        }
+
+        .no2 {
+            color: green;
+        }
+
+        .result {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<h2>Largest of Two Numbers: </h2>
+
+    <p id="largest">    </p>
+   
+
+   
+
+    <script>
+//        pr7
+       let no1=10;
+        let no2=10;
+            let largest;
+
+      
+                if(no1>no2){
+                    largest = no1;
+                    }
+    
+                  else if(no2>no1){
+                    largest = no2;
+                }    
+
+                else{
+
+                     largest="this is equal number";
+                }
+
+
+                 document.getElementById("largest").innerHTML =
+            `<h3 class="no1">First Number = ${no1}</h3>
+             <h3 class="no2">Second Number = ${no2}</h3>
+             <h3 class="result">Largest Number = ${largest}</h3>`;
+
+   </script> 
+</body>
+</html>

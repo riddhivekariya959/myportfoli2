@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+     <style>
+        .units {
+            color: blue;
+        }
+
+        .bill {
+            color: green;
+        }
+    </style>
+   
+</head>
+<body>
+
+     <h2>Electricity Bill Calculator</h2>
+
+    <div id="result"></div>
+
+    <script>
+        let unit= 300;
+        let bill;
+     if(unit<=100){
+       bill= unit*2;
+     }
+
+     else if(unit<=200){
+
+       bill= 100*2 +((unit-100)*3);
+    }
+
+     else {
+
+       bill= 100*2 +(100*3)+ ((unit-200)*7) ;
+    }
+
+
+     
+
+        document.getElementById("result").innerHTML =
+             `<h3 class="units">Units Consumed = ${unit}</h3>
+             <h3 class="bill">Electricity Bill = ${bill}</h3>`;
+    </script>
+
+</body>
+</html>

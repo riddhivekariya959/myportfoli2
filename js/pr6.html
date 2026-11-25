@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+ 
+    <style>
+        .number {
+            color: blue;
+        }
+
+        .result {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Even or Odd Number</h2>
+
+    <div id="evenodd"></div>
+
+    <script>
+        let num = Number(prompt("Enter a number:"));
+
+        let result;
+
+        if (num % 2 == 0) {
+            result = "Even Number";
+        }
+        else {
+            result = "Odd Number";
+        }
+
+        document.getElementById("evenodd").innerHTML =
+            `<h3 class="number">Number = ${num}</h3>
+             <h3 class="result">Result = ${result}</h3>`;
+    </script>
+
+</body>
+</html>

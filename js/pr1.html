@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    .no1 {
+    color: rgb(119, 119, 194);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+ .no2 {
+    color: rgb(35, 35, 99);
+    font-size: 20px;
+    font-weight: bold;
+}
+body{
+    border: 2px solid black;
+    padding: 20px;
+    margin: 10px;
+}
+    </style>
+</head>
+<body>
+<h2>Addition of Two Numbers</h2>
+<hr>
+   
+    <p id="addition">    </p>
+   
+
+    <script>
+//        pr1
+        let num1=10;
+        let num2=20;
+
+        let sum= num1+num2;
+
+        document.getElementById("addition").innerHTML = `<h3 class="no1">First number = ${num1} </h3>`+`<h3 class="no1">second number = ${num2} </h4>`+`<h3 class="no2">sum = ${sum} </h4>`
+        
+   </script> 
+</body>
+</html>
