@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        .unit{
+            color: chocolate;
+        }
+
+        .bill{
+            color:black;
+        }
+    </style>
+</head>
+<body>
+    <h2> Electricity Bill Calculator</h2>
+      <hr>
+          <div id="result"></div>
+
+          <script>
+
+            let unit=250;
+            let bill=0;
+
+            if(unit<=100){
+                bill=unit*2;
+
+            }
+            else if(unit<=200){
+                bill=(100*2)+(unit-100)*4;
+            }
+             else{
+                bill=(100*2)+(100*4)+(unit-200)*8;
+            }
+            
+
+             document.getElementById("result").innerHTML =`
+             <h3 class="unit">total unit:= ${unit}</h3>  
+             <h3 class="bill">total bill: = ${bill}</h3> <hr>
+             `
+           
+    
+          </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <style>
+
+        .p1{
+            color: chocolate;
+        }
+
+        .p2{
+            color:black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Simple Interest Calculator</h2>
+
+    <div id="result"></div>
+
+    <script>
+        let principal = 10000;
+        let rate = 5;
+        let time = 2;
+
+        let SI = (principal * rate * time) / 100;
+
+        document.getElementById("result").innerHTML =
+            `<h3 class="p1">
+            principal:=${principal}
+            </h3>
+
+             <h3 class="p1">
+            rate:=${rate}
+            </h3>
+
+             <h3 class="p1">
+            time:=${time}
+            </h3> 
+            
+             <h3 class="p2">
+            simle intreast:=${SI}
+            </h3> `
+
+    </script>
+
+</body>
+
+</html>
