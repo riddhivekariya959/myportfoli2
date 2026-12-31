@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Quiz</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 30px;
+        }
+
+        .quiz-box {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h2,
+        #result {
+            text-align: center;
+        }
+
+        #timer {
+            text-align: right;
+            color: red;
+            font-weight: bold;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            text-align: left;
+            cursor: pointer;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        .selected {
+            background: #cfe0ff;
+            border: 2px solid #3267c8;
+        }
+
+        #btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #previousBtn {
+            display: block;
+            margin: 20px;
+            padding: 10px 20px;
+            background: #3267c8;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #nextBtn {
+            display: block;
+            margin: 20px;
+            padding: 10px 20px;
+            background: #3267c8;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="quiz-box">
+        <h2>JavaScript Quiz</h2>
+        <p id="timer">Time Left: 15 seconds</p>
+        <h3 id="question"></h3>
+        <div id="options"></div>
+        <div id="btn">
+            <button id="previousBtn">previous</button>
+            <button id="nextBtn">Next</button>
+        </div>
+        <h3 id="result"></h3>
+    </div>
+
+
+    <script>
+        // Store questions in an array of objects
+        let questions = [
+            {
+                question: "Which language makes a webpage interactive?",
+                options: ["HTML", "CSS", "JavaScript", "SQL"],
+                answer: 2
+            },
+            {
+                question: "Which method selects an element by its ID?",
+                options: ["getElementById()", "querySelectorAll()", "write()", "alert()"],
+                answer: 0
+            },
+            {
+                question: "Which function repeats code after a fixed time?",
+                options: ["setTimeout()", "setInterval()", "alert()", "prompt()"],
+                answer: 1
+            },
+            {
+                question: "Which keyword declares a block-scoped variable?",
+                options: ["print", "echo", "let", "write"],
+                answer: 2
+            },
+            {
+                question: "Which operator checks strict equality?",
+                options: ["=", "==", "===", "!="],
+                answer: 2
+            }
+        ];
+
+
+        let currentQuestion = 0;
+        let selectedAnswer = null;
+        let userAnswers = [];
+        let timeLeft = 15;
+        let timer;
+
+
+        // Display the current question and its options
+        function showQuestion() {
+            selectedAnswer = null;
+
+
+            let q = questions[currentQuestion];
+
+
+            document.getElementById("question").innerHTML =
+                "Q" + (currentQuestion + 1) + ". " + q.question;
+
+
+            let html = "";
+
+
+            for (let i = 0; i < q.options.length; i++) {
+                html += '<button class="option" onclick="selectAnswer(' + i + ')">' +
+                    q.options[i] + '</button>';
+            }
+
+
+            document.getElementById("options").innerHTML = html;
+
+
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById("nextBtn").innerHTML = "Submit Quiz";
+            } else {
+                document.getElementById("nextBtn").innerHTML = "Next";
+            }
+            if (currentQuestion === 0) {
+                previousBtn.disabled = true;
+            } else if (currentQuestion > 0) {
+                previousBtn.disabled = false;
+            }
+
+
+            startTimer();
+        }
+
+
+        // Save and highlight the selected option
+        function selectAnswer(index) {
+            selectedAnswer = index;
+
+
+            let buttons = document.querySelectorAll(".option");
+
+
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("selected");
+            }
+
+
+            buttons[index].classList.add("selected");
+        }
+
+
+        // Move to the next question
+        function nextQuestion() {
+            clearInterval(timer);
+
+
+            userAnswers[currentQuestion] = selectedAnswer;
+            currentQuestion++;
+
+
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+        // Previous Btn
+
+        function previousQuestion() {
+
+            previousBtn.addEventListener("click", () => {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    showQuestion();
+                }
+            });
+
+        }
+
+
+
+
+        // Start a 15-second countdown for each question
+        function startTimer() {
+            clearInterval(timer);
+            timeLeft = 15;
+
+
+            document.getElementById("timer").innerHTML =
+                "Time Left: " + timeLeft + " seconds";
+
+
+            timer = setInterval(function () {
+                timeLeft--;
+
+
+                document.getElementById("timer").innerHTML =
+                    "Time Left: " + timeLeft + " seconds";
+
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    nextQuestion();
+                }
+            }, 1000);
+        }
+
+
+        // Calculate and display the final score
+        function showResult() {
+            clearInterval(timer);
+
+
+            let score = 0;
+
+
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === questions[i].answer) {
+                    score++;
+                }
+            }
+
+
+            document.getElementById("question").innerHTML = "";
+            document.getElementById("options").innerHTML = "";
+            document.getElementById("timer").innerHTML = "";
+            document.getElementById("nextBtn").style.display = "none";
+            document.getElementById("previousBtn").style.display = "none";
+
+
+            document.getElementById("result").innerHTML =
+                "Quiz Completed!<br>Your Score: " +
+                score + " / " + questions.length;
+        }
+
+
+        document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+        document.getElementById("previousBtn").addEventListener("click", previousQuestion);
+
+
+        // Start by displaying the first question
+        showQuestion();
+    </script>
+
+
+</body>
+
+</html>

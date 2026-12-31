@@ -1,0 +1,134 @@
+
+interface Product {
+    id: number;
+    name: string;
+    price: number;
+    quantity: number;
+}
+
+let cart: Product[] = [];
+
+function addProduct(): void {
+    let id = Number(prompt("Enter Product ID:"));
+    let name = prompt("Enter Product Name:") || "";
+    let price = Number(prompt("Enter Product Price:"));
+    let quantity = Number(prompt("Enter Quantity:"));
+
+    let product: Product = {
+        id: id,
+        name: name,
+        price: price,
+        quantity: quantity
+    };
+
+    cart.push(product);
+
+    alert("Product Added Successfully!");
+}
+
+function removeProduct(): void {
+    let id = Number(prompt("Enter Product ID to Remove:"));
+
+    let index = cart.findIndex(p => p.id === id);
+
+    if (index !== -1) {
+        cart.splice(index, 1);
+        alert("Product Removed Successfully!");
+    } else {
+        alert("Product Not Found!");
+    }
+}
+
+function displayProducts(): void {
+    if (cart.length === 0) {
+        alert("Cart is Empty!");
+        return;
+    }
+
+    let output = "";
+
+    cart.forEach(product => {
+        output +=
+            "ID: " + product.id +
+            "\nName: " + product.name +
+            "\nPrice: ₹" + product.price +
+            "\nQuantity: " + product.quantity +
+            "\n\n";
+    });
+
+    alert(output);
+}
+
+function searchProduct(): void {
+    let name = prompt("Enter Product Name to Search:") || "";
+
+    let product = cart.find(
+        p => p.name.toLowerCase().includes(name.toLowerCase())
+    );
+
+    if (product) {
+        alert("Product Found: " + product.name +
+            "\nPrice: ₹" + product.price);
+    } else {
+        alert("Product Not Found!");
+    }
+}
+
+function calculateBill(): void {
+    let total = 0;
+
+    cart.forEach(product => {
+        total += product.price * product.quantity;
+    });
+
+    alert("Total Bill = ₹" + total);
+}
+
+function menu(): void {
+    let choice: number;
+
+    do {
+        choice = Number(prompt(
+            "SHOPPING CART MANAGEMENT\n\n" +
+            "1. Add Product\n" +
+            "2. Remove Product\n" +
+            "3. Display Products\n" +
+            "4. Search Product\n" +
+            "5. Calculate Total Bill\n" +
+            "6. Exit\n\n" +
+            "Enter Your Choice:"
+        ));
+
+        switch (choice) {
+            case 1:
+                addProduct();
+                break;
+
+            case 2:
+                removeProduct();
+                break;
+
+            case 3:
+                displayProducts();
+                break;
+
+            case 4:
+                searchProduct();
+                break;
+
+            case 5:
+                calculateBill();
+                break;
+
+            case 6:
+                alert("Thank You!");
+                break;
+
+            default:
+                alert("Invalid Choice!");
+        }
+
+    } while (choice !== 6);
+}
+
+menu();
